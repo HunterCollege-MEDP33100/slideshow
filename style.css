@@ -1,0 +1,120 @@
+/* Reset and base styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #74ABE2, #5563DE);
+  font-family: 'Ropa Sans', sans-serif;
+  color: #fff;
+}
+
+/* Slider container */
+.slider {
+  width: 320px;
+  text-align: center;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 1rem;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+}
+
+/* Scrollable slides area */
+.slides {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  gap: 1rem;
+  padding-bottom: 0.5rem;
+}
+
+/* Hide scrollbar but keep scrolling functional */
+.slides::-webkit-scrollbar {
+  height: 6px;
+}
+.slides::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 3px;
+}
+.slides::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Each slide */
+.slides > div {
+  scroll-snap-align: center;
+  flex-shrink: 0;
+  width: 300px;
+  height: 320px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 15px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.slides > div:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Pokémon image */
+.slides img {
+  object-fit: contain;
+  width: 80%;
+  height: 80%;
+  position: absolute;
+  top: 10%;
+  left: 10%;
+}
+
+/* Pokémon name label */
+.slides h3 {
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-size: 1.1rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  z-index: 2;
+}
+
+/* Navigation buttons (hidden when scroll-snap supported) */
+.slider > a {
+  display: inline-flex;
+  width: 1.5rem;
+  height: 1.5rem;
+  background: white;
+  color: black;
+  font-weight: bold;
+  text-decoration: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  margin: 0 5px;
+  transition: 0.2s ease;
+}
+
+.slider > a:hover {
+  background: #000;
+  color: #fff;
+}
+
+@supports (scroll-snap-type) {
+  .slider > a {
+    display: none;
+  }
+}
